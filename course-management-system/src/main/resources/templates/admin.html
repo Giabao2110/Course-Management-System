@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+    <link rel="stylesheet" th:href="@{/css/admin.css}"/>
+</head>
+<body>
+    <section class="containe">
+        <div class="col-20">
+            <div th:replace="~{fragments/admin-sidebar.html :: admin-sidebar}"></div>
+        </div>
+        <div class="col-80">
+            <div th:replace="fragments/nav-admin.html :: admin-nav"></div>
+            <section class="container-fluid p-4">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-12">
+                        <div class="border-bottom pb-3 mb-3 d-flex flex-column flex-lg-row gap-3 justify-content-between align-items-lg-center">
+                            <div>
+                                <h1 class="mb-0 h2 fw-bold">Dashboard</h1>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <div class="input-group me-2">
+                                    <input class="form-control flatpickr" type="text" placeholder="Select Date" aria-describedby="basic-addon2"  style="height:37.6px;"/>
+                                </div>
+                                <a href="#" class="btn btn-primary">Setting</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row gy-4 mb-4">
+                    <div class="col-xl-3 col-lg-6 col-md-12 col-12">
+                        <div class="card">
+                            <div class="card-body d-flex flex-column gap-3">
+                                <div class="d-flex align-items-center justify-content-between lh-1">
+                                    <div>
+                                        <span class="fs-6 text-uppercase fw-semibold ls-md">Total Courses</span>
+                                    </div>
+                                    <div>
+                                        <span class="bi bi-book fs-3 text-primary" width="20px" height="20px"></span>
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-column gap-1">
+                                    <h2 class="fw-bold mb-0" style="color: #212529;" th:text="${totalCourses}"></h2>
+                                    <div class="d-flex flex-row gap-2">
+                                        <span class="text-success fw-semibold">
+                                            <i data-feather="trending-up" class="me-1" style="max-width: 15px; max-height: 15px;"></i>
+                                            +2
+                                        </span>
+                                        <span class="fw-medium">courses</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-md-12 col-12">
+                        <div class="card">
+                            <div class="card-body d-flex flex-column gap-3">
+                                <div class="d-flex align-items-center justify-content-between lh-1">
+                                    <div>
+                                        <span class="fs-6 text-uppercase fw-semibold ls-md">Total Students</span>
+                                    </div>
+                                    <div>
+                                        <span class="fs-3 text-primary bi bi-person" width="20px" height="20px"></span>
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-column gap-1">
+                                    <h2 class="fw-bold mb-0" style="color: #212529;" th:text="${totalStudents}">12</h2>
+                                    <div class="d-flex flex-row gap-2">
+                                        <span class="text-success fw-semibold">
+                                            <i data-feather="trending-up" class="me-1" style="max-width: 15px; max-height: 15px;"></i>
+                                            +7
+                                        </span>
+                                        <span class="fw-medium">students</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-md-12 col-12">
+                        <div class="card">
+                            <div class="card-body d-flex flex-column gap-3">
+                                <div class="d-flex align-items-center justify-content-between lh-1">
+                                    <div>
+                                        <span class="fs-6 text-uppercase fw-semibold ls-md">Total Instructors</span>
+                                    </div>
+                                    <div>
+                                        <span class="fs-3 text-primary bi bi-person-check" width="20px" height="20px"></span>
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-column gap-1">
+                                    <h2 class="fw-bold mb-0" style="color: #212529;" th:text="${totalInstructors}"></h2>
+                                    <div class="d-flex flex-row gap-2">
+                                        <span class="text-danger fw-semibold">+10</span>
+                                        <span class="fw-medium">instructors</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-md-12 col-12">
+                        <div class="card">
+                            <div class="card-body d-flex flex-column gap-3">
+                                <div class="d-flex align-items-center justify-content-between lh-1">
+                                    <div>
+                                        <span class="fs-6 text-uppercase fw-semibold ls-md">Total Reviews</span>
+                                    </div>
+                                    <div>
+                                        <span class="fs-3 text-primary bi bi-chat-right-text" style="width: 20px; height: 20px;"></span>
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-column gap-1">
+                                    <h2 class="fw-bold mb-0" style="color: #212529;" th:text="${totalReviews}"></h2>
+                                    <div class="d-flex flex-row gap-2">
+                                        <span class="text-success fw-semibold">
+                                            <i data-feather="trending-up" class="me-1" style="max-width: 15px; max-height: 15px;"></i>
+                                            +4
+                                        </span>
+                                        <span class="fw-medium">reviews</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row gy-4">
+                    <div class="col-xl-4 col-lg-12 col-md-12 col-12">
+                        <div class="card">
+                            <div class="card-header d-flex align-items-center justify-content-between card-header-height">
+                                <h4 class="mb-0">Popular Instructors</h4>
+                                <a href="/admin/student" class="btn btn-outline-secondary btn-sm fw-semibold">View all</a>
+                            </div>
+                            <div class="card-body" style="padding-top: 0rem; padding-bottom: 0rem;">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item px-0 pt-3" th:each="instructor: ${instructors}">
+                                        <div class="row">
+                                            <div class="col-auto">
+                                                <div class="avatar avatar-md avatar-indicators avatar-offline">
+                                                    <img alt="avatar" th:src="${instructor.avatar}" class="rounded-circle" />
+                                                </div>
+                                            </div>
+                                            <div class="col ms-n3">
+                                                <h4 class="mb-0 h5" th:text="${instructor.firstname + ' ' + instructor.lastname}"></h4>
+                                                <span class="me-2 fs-6">
+                                                    <span class="text-dark me-1 fw-semibold" th:text="${totalCoursesOfEachInstructor[instructor.userId]}"></span><span th:text="${totalCoursesOfEachInstructor[instructor.userId] == 1 ? ' course' : ' courses'}"></span>
+                                                </span>
+                                                <span class="me-2 fs-6">
+                                                    <span class="text-dark me-1 fw-semibold" th:text="${totalStudentsOfEachInstructor[instructor.userId]}"></span><span th:text="${totalStudentsOfEachInstructor[instructor.userId] == 1 ? ' student' : ' students'}"></span>
+                                                </span>
+                                                <span class="me-2 fs-6">
+                                                    <span class="text-dark me-1 fw-semibold" th:text="${totalReviewsOfEachInstructor[instructor.userId]}"></span><span th:text="${totalReviewsOfEachInstructor[instructor.userId] == 1 ? ' review' : ' reviews'}"></span>
+                                                </span>
+                                            </div>
+                                            <div class="col-auto">
+                                                <span class="dropdown dropstart">
+                                                    <a class="btn-icon btn btn-ghost btn-sm rounded-circle" href="#" role="button" id="courseDropdown7" data-bs-toggle="dropdown" data-bs-offset="-20,20" aria-expanded="false">
+                                                        <i data-feather="more-vertical" style="width: 14px; height: 14px;"></i>
+                                                    </a>
+                                                    <span class="dropdown-menu" aria-labelledby="courseDropdown7">
+                                                        <span class="dropdown-header">Settings</span>
+                                                        <a class="dropdown-item" href="#">
+                                                            <i data-feather="edit" class="dropdown-item-icon me-2"></i>
+                                                            Edit
+                                                        </a>
+                                                        <a class="dropdown-item" href="#">
+                                                            <i data-feather="trash" class="dropdown-item-icon me-2"></i>
+                                                            Remove
+                                                        </a>
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 col-lg-12 col-md-12 col-12">
+                        <div class="card">
+                            <div class="card-header d-flex align-items-center justify-content-between card-header-height">
+                                <h4 class="mb-0">Featured Students</h4>
+                                <a href="/admin/student" class="btn btn-outline-secondary btn-sm fw-semibold">View all</a>
+                            </div>
+                            <div class="card-body" style="padding-top: 0rem; padding-bottom: 0rem;">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item px-0 pt-3" th:each="student: ${students}">
+                                        <div class="row">
+                                            <div class="col-auto">
+                                                <div class="avatar avatar-md avatar-indicators avatar-offline">
+                                                    <img alt="avatar" th:src="${student.avatar}" class="rounded-circle" />
+                                                </div>
+                                            </div>
+                                            <div class="col ms-n3">
+                                                <h4 class="mb-0 h5" th:text="${student.firstname + ' ' + student.lastname}"></h4>
+                                                <span class="me-2 fs-6">
+                                                    <span class="text-dark me-1 fw-semibold" th:text="${totalCoursesOfEachStudent[student.userId]}"></span><span th:text="${totalCoursesOfEachStudent[student.userId] == 1 ? ' course participating' : ' courses participating'}"></span>
+                                                </span>
+                                                <span class="me-2 fs-6">
+                                                    <span class="text-dark me-1 fw-semibold" th:text="${completedCoursesOfEachStudent[student.userId]}"></span><span th:text="${completedCoursesOfEachStudent[student.userId] == 1 ? ' completed course' : ' completed courses'}"></span>
+                                                </span>
+                                            </div>
+                                            <div class="col-auto">
+                                                <span class="dropdown dropstart">
+                                                    <a class="btn-icon btn btn-ghost btn-sm rounded-circle" href="#" role="button" id="courseDropdown7" data-bs-toggle="dropdown" data-bs-offset="-20,20" aria-expanded="false">
+                                                        <i data-feather="more-vertical" style="width: 14px; height: 14px;"></i>
+                                                    </a>
+                                                    <span class="dropdown-menu" aria-labelledby="courseDropdown7">
+                                                        <span class="dropdown-header">Settings</span>
+                                                        <a class="dropdown-item" href="#">
+                                                            <i data-feather="edit" class="dropdown-item-icon me-2"></i>
+                                                            Edit
+                                                        </a>
+                                                        <a class="dropdown-item" href="#">
+                                                            <i data-feather="trash" class="dropdown-item-icon me-2"></i>
+                                                            Remove
+                                                        </a>
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 col-lg-12 col-md-12 col-12">
+                        <div class="card">
+                            <div class="card-header d-flex align-items-center justify-content-between card-header-height">
+                                <h4 class="mb-0">Recent Courses</h4>
+                                <a href="/admin/courses" class="btn btn-outline-secondary btn-sm fw-semibold">View all</a>
+                            </div>
+                            <div class="card-body" style="padding-top: 0.5rem; padding-bottom: 0.78rem;">
+                                <ul class="list-group list-group-flush" >
+                                    <li class="list-group-item px-0 pt-3" th:each="course : ${courses}">
+                                        <div class="row flex-md-row gap-md-0">
+                                            <div class="col-md-3 col-12">
+                                                <a th:href="@{/admin/course(course_id=${course.courseId})}">
+                                                    <img th:src="${course.image}" class="img-fluid rounded fixed-image-size2" />
+                                                </a>
+                                            </div>
+                                            <div class="col-md-8 col-10">
+                                                <div class="d-flex flex-column gap-2">
+                                                    <a th:href="@{/admin/course(course_id=${course.courseId})}">
+                                                        <h5 class="text-primary-hover mb-0" th:text="${course.name}"></h5>
+                                                    </a>
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        <div class="col-auto">
+                                                            <img th:src="${course.user.avatar}" class="rounded-circle avatar-xs"/>
+                                                        </div>
+                                                        <div class="col ms-3">
+                                                            <span class="fs-6" th:text="${course.user.firstname + ' ' + course.user.lastname}"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-1 col-auto d-flex justify-content-center">
+                                                <span class="dropdown dropstart">
+                                                    <a class="btn-icon btn btn-ghost btn-sm rounded-circle" href="#" role="button" id="courseDropdown7" data-bs-toggle="dropdown" data-bs-offset="-20,20" aria-expanded="false">
+                                                        <i data-feather="more-vertical" style="width: 14px; max-height: auto;"></i>
+                                                    </a>
+                                                    <span class="dropdown-menu" aria-labelledby="courseDropdown7" style="transform: translate3d(-20px, -20px, 0px);">
+                                                        <span class="dropdown-header">Settings</span>
+                                                        <a class="dropdown-item" th:href="@{/admin/edit-course(course_id=${course.courseId})}">
+                                                            <i data-feather="edit" class="dropdown-item-icon me-2"></i>
+                                                            Edit
+                                                        </a>
+                                                        <a class="dropdown-item" th:href="@{/admin/delete-course/{courseId}(courseId=${course.courseId})}">
+                                                            <i data-feather="trash" class="dropdown-item-icon me-2"></i>
+                                                            Remove
+                                                        </a>
+                                                    </span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <!-- Scroll  -->
+    <div th:replace="~{fragments/scroll-to-top.html :: scroll}"></div> 
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>
