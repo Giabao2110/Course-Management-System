@@ -8,12 +8,14 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.example.course_management_system.models.Courses;
 import com.example.course_management_system.models.Enrollments;
@@ -74,6 +76,9 @@ public class CourseController {
         model.addAttribute("isAuthenticated", isAuthenticated);
 
         Optional<Courses> course = courseService.getCourseById(courseId);
+        if (course.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Course not found");
+        }
         List<Courses> coursesCategory = courseService.getAllCourseByCategory(course.get().getCategory());
 
         int excludedCourseId = course.get().getCourseId();

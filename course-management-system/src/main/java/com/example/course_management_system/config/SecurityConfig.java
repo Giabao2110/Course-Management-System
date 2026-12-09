@@ -7,7 +7,7 @@ import org.springframework.security.authentication.dao.DaoAuthenticationProvider
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.crypto.password.NoOpPasswordEncoder;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
@@ -68,10 +68,13 @@ public class SecurityConfig {
         return http.build();
     }
 
-   
-    @SuppressWarnings("deprecation")
+    /**
+     * Passwords are stored as salted BCrypt hashes (cost 10, Spring default).
+     * Legacy plain-text rows can be upgraded once with
+     * {@code app.security.migrate-legacy-passwords=true}; see PasswordMigrationService.
+     */
     @Bean
     public PasswordEncoder passwordEncoder() {
-        return NoOpPasswordEncoder.getInstance();
+        return new BCryptPasswordEncoder();
     }
 }

@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [master, "improve/**"]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: course-management-system
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Run unit and web-layer tests
+        run: |
+          chmod +x mvnw
+          ./mvnw -B test
+
+      - name: Upload Surefire reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: course-management-system/target/surefire-reports/
+          if-no-files-found: ignore
