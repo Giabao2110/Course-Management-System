@@ -1,2 +1,9 @@
 
 course-management-system/src/main/resources/application.properties
+
+# Secrets and database backups must never be committed
+*.p12
+*.jks
+*.pfx
+*.bak
+/CMS
